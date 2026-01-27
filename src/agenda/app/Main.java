@@ -1,7 +1,6 @@
 package agenda.app;
 
 import agenda.dominio.Agenda;
-import agenda.dominio.GestorAgenda;
 
 // DCS: Sobra...
 //import agenda.dominio.Direccion;

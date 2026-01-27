@@ -1,9 +1,13 @@
-package agenda.dominio;
+package agenda.app;
 //TODO: Crea todos los atributos y métodos de la clase en base al UML, la documentación y el código que ya tenéis.
 
 import java.util.List;
 
 import agenda.app.Consola;
+import agenda.dominio.Agenda;
+import agenda.dominio.Contacto;
+import agenda.dominio.TipoTelefono;
+import agenda.dominio.TipoVia;
 
 /**
  * Clase de la capa de aplicación que gestiona las acciones de la Agenda desde consola.
