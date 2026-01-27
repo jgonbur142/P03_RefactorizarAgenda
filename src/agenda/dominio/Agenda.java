@@ -65,4 +65,9 @@ public class Agenda {
         }
         return resultados;
     }
+
+	public static Contacto crearContacto(Agenda agenda) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }
