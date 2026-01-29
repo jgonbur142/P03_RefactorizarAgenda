@@ -2,8 +2,6 @@ package agenda.app;
 //TODO: Crea todos los atributos y métodos de la clase en base al UML, la documentación y el código que ya tenéis.
 
 import java.util.List;
-
-import agenda.app.Consola;
 import agenda.dominio.Agenda;
 import agenda.dominio.Contacto;
 import agenda.dominio.TipoTelefono;
@@ -40,12 +38,12 @@ public class GestorAgenda {
 		String apellidos = consola.leerTextoNoVacio("Apellidos: ");
 		String email = consola.leerTexto("Email (opcional)");
 		
-		Contacto contacto = agenda.crearContacto(nombre, apellidos, email);
+		Contacto nuevoContacto = agenda.crearContacto(nombre, apellidos, email);
 		
-		crearDireccion(contacto);
-		crearTelefono(contacto);
+		crearDireccion(nuevoContacto);
+		crearTelefono(nuevoContacto);
 		
-		consola.escribirLinea("Contacto añadido con ID "+contacto.getId());
+		consola.escribirLinea("Contacto añadido con ID "+nuevoContacto.getId());
          	
 
 	}
@@ -55,7 +53,7 @@ public class GestorAgenda {
      *
      * @param contacto Contacto al que se le asignará la dirección.
      */
-	public void crearDireccion(Contacto contacto) {
+	private void crearDireccion(Contacto contacto) {
 		 // Direccion (la crea el contacto)
         consola.escribirLinea("\n--- Dirección ---");
         TipoVia tipovia = elegirTipoVia();
@@ -74,7 +72,7 @@ public class GestorAgenda {
      *
      * @param contacto Contacto al que se le añadirán los teléfonos.
      */
-	public void crearTelefono(Contacto contacto) {
+	private void crearTelefono(Contacto contacto) {
 		 int cuantos = consola.leerEntero("¿Cuántos teléfonos quieres añadir ahora? (0..n): ");
 	        
 		 for (int i=0;i<cuantos;i++) {
@@ -162,7 +160,7 @@ public class GestorAgenda {
      *
      * @return Tipo de vía seleccionado por el usuario.
      */
-	public TipoVia elegirTipoVia() {
+	private TipoVia elegirTipoVia() {
 		TipoVia[] tipo = TipoVia.values();
 		int opcion;
 		
@@ -180,7 +178,7 @@ public class GestorAgenda {
      *
      * @return Tipo de teléfono seleccionado por el usuario.
      */
-	public TipoTelefono elegirTipoTelefono() {
+	private TipoTelefono elegirTipoTelefono() {
 		TipoTelefono[] tipo = TipoTelefono.values();
 		int opcion;
 		
