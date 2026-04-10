@@ -11,7 +11,7 @@ public class Main {
 
     public static void main(String[] args) {
 
-    	Consola consola = new Consola();
+    	Consola consola = Consola.getInstance();
         Agenda agenda = new Agenda();
         GestorAgenda gestor = new GestorAgenda(consola,agenda);
         Menu menu = new Menu(consola);

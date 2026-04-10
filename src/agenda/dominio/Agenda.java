@@ -23,7 +23,7 @@ public class Agenda {
     public Contacto crearContacto(String nombre, String apellidos, String email) {
         int id = getSiguienteId();
 
-        Contacto nuevoContacto = new Contacto(id, nombre, apellidos, email);
+        Contacto nuevoContacto = ContactoFactory.crearContacto(id, nombre, apellidos, email);
         this.contactos.add(nuevoContacto);
         return nuevoContacto;
     }

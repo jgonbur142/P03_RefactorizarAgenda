@@ -6,14 +6,24 @@ import java.util.Scanner;
  * Clase de la capa de aplicación que centraliza la entrada y salida de datos por consola.
  */
 public class Consola {
-
-	private Scanner sc;
-    /**
+	
+	private static Consola instance;
+	
+	/**
      * Crea un objeto Consola e inicializa el lector de entrada estándar.
      */
-    public Consola() {
-        this.sc = new Scanner(System.in);
-    }
+	private Consola() {
+		this.sc = new Scanner(System.in);
+	}
+	
+	public static Consola getInstance() {
+		if (instance==null) {
+			instance = new Consola();
+		}
+		return instance;
+	}
+
+	private Scanner sc;
 
     /**
      * Cierra el recurso Scanner asociado a la entrada estándar.
